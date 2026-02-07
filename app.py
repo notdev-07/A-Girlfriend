@@ -1,12 +1,21 @@
-from flask import Flask, render_template, request, redirect, url_for
-import mysql.connector
+from flask import Flask, render_template, request
 
-app= Flask(__name__)
+app = Flask(__name__)
 
-# route to the index page
-@app.route('/')
+@app.route("/", methods=["GET", "POST"])
 def index():
-    return render_template('index.html')
+    title = None
+    description = None
 
-if __name__ == '__main__':
+    if request.method == "POST":
+        title = request.form.get("title")
+        description = request.form.get("description")
+
+    return render_template(
+        "index.html",
+        title=title,
+        description=description
+    )
+
+if __name__ == "__main__":
     app.run(debug=True)
